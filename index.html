@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catering Service Uttara | Premium Home Cooked Meals | Uttara, Dhaka</title>
+    <link rel="icon" type="image/png" href="https://i.ibb.co/example/logo.png">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-primary: #050505;
+            --bg-secondary: #0c0c0c;
+            --bg-card: #0f0f0f;
+            --bg-card-hover: #141414;
+            --accent: #c084fc;
+            --accent-light: #d8b4fe;
+            --accent-dark: #a855f7;
+            --accent-glow: rgba(192, 132, 252, 0.15);
+            --accent-glow-strong: rgba(192, 132, 252, 0.3);
+            --text-primary: #f5f5f5;
+            --text-secondary: #a3a3a3;
+            --text-muted: #6b6b6b;
+            --gold: #fbbf24;
+            --gold-dark: #f59e0b;
+            --border: rgba(255,255,255,0.06);
+            --border-accent: rgba(192, 132, 252, 0.2);
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+            --shadow-md: 0 8px 30px rgba(0,0,0,0.4);
+            --shadow-lg: 0 20px 60px rgba(0,0,0,0.5);
+            --shadow-accent: 0 8px 40px rgba(192,132,252,0.12);
+            --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Hind Siliguri', sans-serif;
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        ::selection {
+            background: var(--accent-dark);
+            color: #fff;
+        }
+
+        /* ===== PRELOADER ===== */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: var(--bg-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+        #preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .loader-ring {
+            width: 50px; height: 50px;
+            border: 3px solid var(--border);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ===== SCROLL PROGRESS ===== */
+        #scroll-progress {
+            position: fixed;
+            top: 0; left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent-light), var(--gold));
+            z-index: 10001;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar-custom {
+            background: rgba(5,5,5,0.8);
+            backdrop-filter: blur(20px) saturate(180%);
+            -webkit-backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid var(--border);
+            padding: 0.8rem 0;
+            transition: var(--transition);
+            z-index: 1000;
+        }
+        .navbar-custom.scrolled {
+            padding: 0.5rem 0;
+            background: rgba(5,5,5,0.95);
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+        }
+        .navbar-brand-text {
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: var(--text-primary);
+        }
+        .navbar-brand-text span { color: var(--accent); }
+        .nav-link-custom {
+            color: var(--text-secondary) !important;
+            font-weight: 500;
+            font-size: 0.92rem;
+            padding: 0.5rem 1rem !important;
+            position: relative;
+            transition: var(--transition);
+        }
+        .nav-link-custom::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 50%;
+            width: 0; height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        .nav-link-custom:hover,
+        .nav-link-custom.active {
+            color: var(--text-primary) !important;
+        }
+        .nav-link-custom:hover::after,
+        .nav-link-custom.active::after {
+            width: 60%;
+        }
+        .btn-nav-cta {
+            background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.55rem 1.5rem;
+            border-radius: 50px;
+            border: none;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(168, 85, 247, 0.45);
+            color: #fff;
+        }
+
+        /* ===== HERO ===== */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 120px 0 80px;
+        }
+        .hero-bg-effects {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+        .hero-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: orbFloat 8s ease-in-out infinite;
+        }
+        .hero-orb-1 {
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(168,85,247,0.3), transparent);
+            top: -100px; right: -100px;
+            animation-delay: 0s;
+        }
+        .hero-orb-2 {
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(251,191,36,0.15), transparent);
+            bottom: -50px; left: -80px;
+            animation-delay: -3s;
+        }
+        .hero-orb-3 {
+            width: 200px; height: 200px;
+            background: radial-gradient(circle, rgba(192,132,252,0.2), transparent);
+            top: 40%; left: 30%;
+            animation-delay: -5s;
+        }
+        @keyframes orbFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -20px) scale(1.05); }
+            66% { transform: translate(-20px, 15px) scale(0.95); }
+        }
+        .hero-grid-pattern {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 70%);
+        }
+        .hero-content { position: relative; z-index: 2; }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent-glow);
+            border: 1px solid var(--border-accent);
+            color: var(--accent-light);
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 6px 18px;
+            border-radius: 50px;
+            margin-bottom: 28px;
+            animation: fadeUp 0.8s ease both;
+        }
+        .hero-badge i { font-size: 0.7rem; }
+        .hero-title {
+            font-size: clamp(2.2rem, 5.5vw, 4rem);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            animation: fadeUp 0.8s ease 0.15s both;
+        }
+        .hero-title .highlight {
+            background: linear-gradient(135deg, var(--accent-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero-subtitle {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-bottom: 40px;
+            max-width: 520px;
+            animation: fadeUp 0.8s ease 0.3s both;
+        }
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            animation: fadeUp 0.8s ease 0.45s both;
+        }
+        .btn-hero-primary {
+            background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            font-weight: 600;
+            padding: 14px 32px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1rem;
+            transition: var(--transition);
+            box-shadow: 0 6px 25px rgba(168,85,247,0.35);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        .btn-hero-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(168,85,247,0.5);
+            color: #fff;
+        }
+        .btn-hero-secondary {
+            background: transparent;
+            color: var(--text-primary);
+            font-weight: 600;
+            padding: 14px 32px;
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.15);
+            font-size: 1rem;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        .btn-hero-secondary:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: rgba(255,255,255,0.3);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+        .hero-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            margin-top: 50px;
+            animation: fadeUp 0.8s ease 0.6s both;
+        }
+        .hero-feature-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+        }
+        .hero-feature-icon {
+            width: 38px; height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--accent-glow);
+            border: 1px solid var(--border-accent);
+            border-radius: 10px;
+            color: var(--accent);
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+        .hero-image-col {
+            position: relative;
+            animation: fadeUp 0.8s ease 0.4s both;
+        }
+        .hero-image-wrapper {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+        }
+        .hero-image-wrapper img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            display: block;
+        }
+        .hero-image-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(5,5,5,0.6) 0%, transparent 50%);
+        }
+        .hero-float-card {
+            position: absolute;
+            background: rgba(15,15,15,0.9);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--border-accent);
+            border-radius: var(--radius-md);
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: cardFloat 4s ease-in-out infinite;
+        }
+        .hero-float-card-1 { bottom: -20px; left: -20px; }
+        .hero-float-card-2 { top: 20px; right: -20px; animation-delay: -2s; }
+        .float-card-icon {
+            width: 42px; height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        .float-card-icon.purple { background: var(--accent-glow); color: var(--accent); }
+        .float-card-icon.gold { background: rgba(251,191,36,0.15); color: var(--gold); }
+        .float-card-text strong { display: block; font-size: 0.85rem; }
+        .float-card-text span { font-size: 0.75rem; color: var(--text-muted); }
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== STATS BAR ===== */
+        .stats-bar {
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-secondary);
+            padding: 40px 0;
+        }
+        .stat-item { text-align: center; }
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent-light), var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        /* ===== SECTION COMMON ===== */
+        .section-padding { padding: 100px 0; }
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 16px;
+        }
+        .section-label::before,
+        .section-label::after {
+            content: '';
+            width: 30px; height: 1px;
+            background: var(--border-accent);
+        }
+        .section-title {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 16px;
+        }
+        .section-desc {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        /* ===== REVEAL ANIMATIONS ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+        .reveal-delay-4 { transition-delay: 0.4s; }
+        .reveal-delay-5 { transition-delay: 0.5s; }
+
+        /* ===== MENU SECTION ===== */
+        .menu-section {
+            background: var(--bg-primary);
+            position: relative;
+        }
+        .menu-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-accent), transparent);
+        }
+        .package-switcher {
+            display: inline-flex;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 5px;
+            position: relative;
+        }
+        .switch-btn {
+            border-radius: 50px;
+            border: none;
+            padding: 12px 28px;
+            color: var(--text-muted);
+            background: transparent;
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            z-index: 2;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .switch-btn.active {
+            color: #fff;
+        }
+        .switch-slider {
+            position: absolute;
+            top: 5px;
+            height: calc(100% - 10px);
+            background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+            border-radius: 50px;
+            transition: var(--transition);
+            z-index: 1;
+            box-shadow: 0 4px 15px rgba(168,85,247,0.3);
+        }
+
+        /* ===== MENU CARDS ===== */
+        .menu-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: var(--transition);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .menu-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: var(--radius-lg);
+            padding: 1px;
+            background: linear-gradient(135deg, transparent 40%, var(--accent-glow-strong));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: var(--transition);
+            pointer-events: none;
+        }
+        .menu-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-accent);
+            border-color: transparent;
+        }
+        .menu-card:hover::before { opacity: 1; }
+        .card-img-wrap {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        .card-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4,0,0.2,1);
+        }
+        .menu-card:hover .card-img-wrap img {
+            transform: scale(1.08);
+        }
+        .card-img-wrap::after {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 60px;
+            background: linear-gradient(to top, var(--bg-card), transparent);
+        }
+        .card-body-custom {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .day-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--accent-glow);
+            border: 1px solid var(--border-accent);
+            color: var(--accent-light);
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            margin-bottom: 14px;
+            width: fit-content;
+        }
+        .food-items-list {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            flex-grow: 1;
+            margin-bottom: 20px;
+        }
+        .food-items-list span {
+            display: inline-block;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid var(--border);
+            padding: 3px 10px;
+            border-radius: 6px;
+            margin: 3px 4px 3px 0;
+            font-size: 0.88rem;
+        }
+        .card-footer-custom {
+            border-top: 1px solid var(--border);
+            padding-top: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .price-tag {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+        .btn-order-sm {
+            background: transparent;
+            border: 1px solid var(--border-accent);
+            color: var(--accent-light);
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 8px 20px;
+            border-radius: 50px;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Hind Siliguri', sans-serif;
+        }
+        .btn-order-sm:hover {
+            background: var(--accent-dark);
+            border-color: var(--accent-dark);
+            color: #fff;
+            transform: translateX(3px);
+        }
+
+        /* ===== WHY CHOOSE US ===== */
+        .why-section {
+            background: var(--bg-secondary);
+            position: relative;
+        }
+        .why-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-accent), transparent);
+        }
+        .why-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px 28px;
+            transition: var(--transition);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        .why-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 3px;
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent-light));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        .why-card:hover::after { transform: scaleX(1); }
+        .why-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--border-accent);
+            box-shadow: var(--shadow-accent);
+        }
+        .why-icon {
+            width: 56px; height: 56px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--accent-glow);
+            border: 1px solid var(--border-accent);
+            border-radius: 14px;
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+        .why-card:hover .why-icon {
+            background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            border-color: transparent;
+        }
+        .why-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .why-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* ===== EVENTS SECTION ===== */
+        .events-section {
+            position: relative;
+            overflow: hidden;
+        }
+        .events-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-accent), transparent);
+        }
+        .events-glow {
+            position: absolute;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(168,85,247,0.08), transparent 60%);
+            top: -200px; right: -150px;
+            pointer-events: none;
+        }
+        .event-type-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 50px;
+            padding: 10px 22px;
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            transition: var(--transition);
+        }
+        .event-type-badge i { color: var(--accent); font-size: 1rem; }
+        .event-type-badge:hover {
+            border-color: var(--border-accent);
+            color: var(--text-primary);
+            background: var(--accent-glow);
+        }
+        .events-cta-card {
+            background: linear-gradient(135deg, rgba(168,85,247,0.08), rgba(251,191,36,0.04));
+            border: 1px solid var(--border-accent);
+            border-radius: var(--radius-xl);
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .events-cta-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at top right, rgba(168,85,247,0.1), transparent 60%);
+        }
+        .events-cta-icon {
+            width: 70px; height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--accent-glow);
+            border: 1px solid var(--border-accent);
+            border-radius: 20px;
+            font-size: 1.6rem;
+            color: var(--accent);
+            margin: 0 auto 20px;
+        }
+        .btn-events-cta {
+            background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            font-weight: 700;
+            padding: 14px 36px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1rem;
+            transition: var(--transition);
+            box-shadow: 0 6px 25px rgba(168,85,247,0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            position: relative;
+            z-index: 2;
+        }
+        .btn-events-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(168,85,247,0.45);
+            color: #fff;
+        }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials-section {
+            background: var(--bg-secondary);
+            position: relative;
+        }
+        .testimonials-section::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-accent), transparent);
+        }
+        .testimonial-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            transition: var(--transition);
+            height: 100%;
+            position: relative;
+        }
+        .testimonial-card:hover {
+            border-color: var(--border-accent);
+            transform: translateY(-4px);
+        }
+        .testimonial-stars {
+            color: var(--gold);
+            font-size: 0.85rem;
+            margin-bottom: 16px;
+            display: flex;
+            gap: 3px;
+        }
+        .testimonial-text {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .testimonial-avatar {
+            width: 42px; height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-dark), var(--accent-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: #fff;
+            flex-shrink: 0;
+        }
+        .testimonial-name { font-weight: 600; font-size: 0.9rem; }
+        .testimonial-role { font-size: 0.78rem; color: var(--text-muted); }
+        .quote-icon {
+            position: absolute;
+            top: 20px; right: 24px;
+            font-size: 2.5rem;
+            color: var(--accent-glow-strong);
+            opacity: 0.4;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer-section {
+            background: var(--bg-primary);
+            border-top: 1px solid var(--border);
+            padding: 70px 0 0;
+            position: relative;
+        }
+        .footer-brand { font-size: 0.95rem; font-weight: 700; letter-spacing: 1.5px; }
+        .footer-brand span { color: var(--accent); }
+        .footer-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-top: 16px;
+            max-width: 320px;
+        }
+        .footer-title {
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+        }
+        .footer-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 6px 0;
+            transition: var(--transition);
+        }
+        .footer-link:hover { color: var(--accent-light); transform: translateX(4px); }
+        .footer-link i { width: 18px; text-align: center; color: var(--accent); font-size: 0.85rem; }
+        .footer-social {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        .footer-social a {
+            width: 40px; height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text-muted);
+            font-size: 1rem;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+        .footer-social a:hover {
+            background: var(--accent-glow);
+            border-color: var(--border-accent);
+            color: var(--accent);
+            transform: translateY(-3px);
+        }
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            margin-top: 50px;
+            padding: 24px 0;
+            text-align: center;
+        }
+        .footer-bottom p {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .btn-footer-cta {
+            background: linear-gradient(135deg, var(--accent-dark), var(--accent));
+            color: #fff;
+            font-weight: 700;
+            padding: 14px 32px;
+            border-radius: 50px;
+            border: none;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            box-shadow: 0 6px 25px rgba(168,85,247,0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            width: 100%;
+            justify-content: center;
+        }
+        .btn-footer-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(168,85,247,0.45);
+            color: #fff;
+        }
+
+        /* ===== FLOATING WHATSAPP ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            width: 60px; height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.7rem;
+            box-shadow: 0 6px 25px rgba(37,211,102,0.4);
+            transition: var(--transition);
+            text-decoration: none;
+            animation: whatsappPulse 2s ease-in-out infinite;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 35px rgba(37,211,102,0.6);
+            color: #fff;
+        }
+        @keyframes whatsappPulse {
+            0%, 100% { box-shadow: 0 6px 25px rgba(37,211,102,0.4); }
+            50% { box-shadow: 0 6px 25px rgba(37,211,102,0.4), 0 0 0 12px rgba(37,211,102,0.1); }
+        }
+
+        /* ===== MOBILE STICKY CTA ===== */
+        .mobile-sticky-cta {
+            display: none;
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            z-index: 998;
+            padding: 12px 16px;
+            background: rgba(5,5,5,0.95);
+            backdrop-filter: blur(16px);
+            border-top: 1px solid var(--border);
+        }
+        .mobile-sticky-cta .btn-footer-cta {
+            width: 100%;
+            padding: 12px 24px;
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 991px) {
+            .hero-image-col { margin-top: 50px; }
+            .hero-float-card-1 { left: 10px; bottom: -10px; }
+            .hero-float-card-2 { right: 10px; top: 10px; }
+            .navbar-collapse {
+                background: rgba(5,5,5,0.98);
+                border-radius: var(--radius-md);
+                padding: 20px;
+                margin-top: 12px;
+                border: 1px solid var(--border);
+            }
+        }
+        @media (max-width: 767px) {
+            .section-padding { padding: 70px 0; }
+            .hero-section { padding: 100px 0 60px; }
+            .hero-features { gap: 16px; }
+            .stat-number { font-size: 1.7rem; }
+            .events-cta-card { padding: 28px 20px; }
+            .mobile-sticky-cta { display: block; }
+            .whatsapp-float { bottom: 90px; right: 20px; width: 54px; height: 54px; font-size: 1.4rem; }
+            .hero-image-wrapper img { height: 300px; }
+        }
+
+        /* ===== MENU CARD ANIMATION ON RENDER ===== */
+        .menu-card-enter {
+            opacity: 0;
+            transform: translateY(25px) scale(0.97);
+            animation: cardEnter 0.5s ease forwards;
+        }
+        @keyframes cardEnter {
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Preloader -->
+    <div id="preloader"><div class="loader-ring"></div></div>
+
+    <!-- Scroll Progress -->
+    <div id="scroll-progress"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <span class="navbar-brand-text">CATERING <span>UTTARA</span></span>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+                    <li class="nav-item"><a class="nav-link nav-link-custom active" href="#">হোম</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="#menu">মেনু</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="#why">কেন আমরা</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="#events">ইভেন্ট</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-custom" href="#reviews">রিভিউ</a></li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0">
+                        <a href="tel:01631246556" class="btn-nav-cta">
+                            <i class="fa-solid fa-phone"></i> অর্ডার করুন
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero-section">
+        <div class="hero-bg-effects">
+            <div class="hero-orb hero-orb-1"></div>
+            <div class="hero-orb hero-orb-2"></div>
+            <div class="hero-orb hero-orb-3"></div>
+            <div class="hero-grid-pattern"></div>
+        </div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 hero-content">
+                    <div class="hero-badge">
+                        <i class="fa-solid fa-circle"></i>
+                        উত্তরার সেরা ঘরোয়া ক্যাটারিং
+                    </div>
+                    <h1 class="hero-title">
+                        স্বাদে ঘরোয়া,<br><span class="highlight">যত্নে নিখুঁত</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        প্রতিটি পদে মমতা আর তৃপ্তির ছোঁয়া — উত্তরা এলাকায় ফ্রি হোম ডেলিভারি সহ প্রতিদিনের সুস্বাদু ঘরোয়া খাবার।
+                    </p>
+                    <div class="hero-actions">
+                        <a href="tel:01631246556" class="btn-hero-primary">
+                            <i class="fa-solid fa-phone"></i> এখনই অর্ডার করুন
+                        </a>
+                        <a href="#menu" class="btn-hero-secondary">
+                            <i class="fa-solid fa-utensils"></i> মেনু দেখুন
+                        </a>
+                    </div>
+                    <div class="hero-features">
+                        <div class="hero-feature-item">
+                            <div class="hero-feature-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                            <div>
+                                <strong style="font-size:0.88rem; color:var(--text-primary); display:block;">ফ্রি ডেলিভারি</strong>
+                                <span style="font-size:0.78rem; color:var(--text-muted);">উত্তরা এলাকায়</span>
+                            </div>
+                        </div>
+                        <div class="hero-feature-item">
+                            <div class="hero-feature-icon"><i class="fa-solid fa-heart"></i></div>
+                            <div>
+                                <strong style="font-size:0.88rem; color:var(--text-primary); display:block;">সম্পূর্ণ ঘরোয়া</strong>
+                                <span style="font-size:0.78rem; color:var(--text-muted);">স্বাস্থ্যকর রান্না</span>
+                            </div>
+                        </div>
+                        <div class="hero-feature-item">
+                            <div class="hero-feature-icon"><i class="fa-solid fa-clock"></i></div>
+                            <div>
+                                <strong style="font-size:0.88rem; color:var(--text-primary); display:block;">সময়মতো</strong>
+                                <span style="font-size:0.78rem; color:var(--text-muted);">ডেলিভারি গ্যারান্টি</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 hero-image-col">
+                    <div class="hero-image-wrapper">
+                        <img src="https://i.ibb.co.com/r2wpFf44/2303-i305-023-S-m005-c13-confectioner-chefs.jpg" alt="ঘরোয়া খাবার">
+                        <div class="hero-image-overlay"></div>
+                    </div>
+                    <div class="hero-float-card hero-float-card-1">
+                        <div class="float-card-icon purple"><i class="fa-solid fa-star"></i></div>
+                        <div class="float-card-text">
+                            <strong>৫০০+ খুশি গ্রাহক</strong>
+                            <span>নিয়মিত অর্ডার</span>
+                        </div>
+                    </div>
+                    <div class="hero-float-card hero-float-card-2">
+                        <div class="float-card-icon gold"><i class="fa-solid fa-leaf"></i></div>
+                        <div class="float-card-text">
+                            <strong>১০০% ফ্রেশ</strong>
+                            <span>দৈনিক নতুন রান্না</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar">
+        <div class="container">
+            <div class="row">
+                <div class="col-6 col-md-3 reveal">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="500">0</div>
+                        <div class="stat-label">খুশি গ্রাহক</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 reveal reveal-delay-1">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="6">0</div>
+                        <div class="stat-label">দিনের মেনু</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 reveal reveal-delay-2">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="2">0</div>
+                        <div class="stat-label">প্যাকেজ অপশন</div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 reveal reveal-delay-3">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="100">0</div>
+                        <div class="stat-label">% ফ্রি ডেলিভারি</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="menu-section section-padding">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">সাপ্তাহিক মেনু</div>
+                <h2 class="section-title">আমাদের দৈনিক মেনু</h2>
+                <p class="section-desc">প্রতিদিন নতুন মেনু — স্ট্যান্ডার্ড এবং প্রিমিয়াম দুটি প্যাকেজের মধ্যে বেছে নিন আপনার পছন্দেরটি।</p>
+            </div>
+
+            <div class="text-center mb-5 reveal">
+                <div class="package-switcher" id="packageSwitcher">
+                    <div class="switch-slider" id="switchSlider"></div>
+                    <button id="stdBtn" class="switch-btn active" onclick="showMenu('standard', this)">স্ট্যান্ডার্ড</button>
+                    <button id="premBtn" class="switch-btn" onclick="showMenu('premium', this)">প্রিমিয়াম</button>
+                </div>
+            </div>
+
+            <div id="menu-grid" class="row g-4"></div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why" class="why-section section-padding">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">কেন আমরা</div>
+                <h2 class="section-title">কেন বেছে নেবেন আমাদের?</h2>
+                <p class="section-desc">আমরা শুধু খাবার পৌঁছে দিই না — আমরা বিশ্বাস ও নির্ভরযোগ্যতা পৌঁছে দিই।</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3 reveal">
+                    <div class="why-card">
+                        <div class="why-icon"><i class="fa-solid fa-fire-burner"></i></div>
+                        <h4 class="why-title">ঘরোয়া রান্না</h4>
+                        <p class="why-desc">প্রতিটি খাবার সম্পূর্ণ ঘরোয়া পদ্ধতিতে প্রস্তুত — কোনো রেস্তোরাঁ স্টাইল নয়।</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 reveal reveal-delay-1">
+                    <div class="why-card">
+                        <div class="why-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h4 class="why-title">স্বাস্থ্যকর</h4>
+                        <p class="why-desc">সবচেয়ে ভালো মানের তেল ও উপকরণ ব্যবহার — স্বাস্থ্যের কোনো আপোষ নেই।</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 reveal reveal-delay-2">
+                    <div class="why-card">
+                        <div class="why-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                        <h4 class="why-title">সময়মতো ডেলিভারি</h4>
+                        <p class="why-desc">প্রতিদিন নির্দিষ্ট সময়ে খাবার পৌঁছে যায় — কোনো ডিলে নেই।</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 reveal reveal-delay-3">
+                    <div class="why-card">
+                        <div class="why-icon"><i class="fa-solid fa-wallet"></i></div>
+                        <h4 class="why-title">সাশ্রয়ী মূল্য</h4>
+                        <p class="why-desc">মানের সাথে আপোষ না করেই সবচেয়ে সাশ্রয়ী দামে পূর্ণাঙ্গ খাবার।</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" class="events-section section-padding">
+        <div class="events-glow"></div>
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 reveal">
+                    <div class="section-label" style="justify-content:flex-start;">স্পেশাল ইভেন্ট</div>
+                    <h2 class="section-title" style="text-align:left;">বিশেষ অনুষ্ঠানের<br>ক্যাটারিং সার্ভিস</h2>
+                    <p class="section-desc" style="text-align:left; margin:0 0 30px 0;">
+                        জন্মদিন, অফিস পার্টি, পারিবারিক আয়োজন — যেকোনো অনুষ্ঠানের জন্য কাস্টম মেনু তৈরি করে দেওয়া হয়।
+                    </p>
+                    <div class="d-flex flex-wrap gap-3 mb-4">
+                        <div class="event-type-badge"><i class="fa-solid fa-cake-candles"></i> জন্মদিন</div>
+                        <div class="event-type-badge"><i class="fa-solid fa-building"></i> অফিস ইভেন্ট</div>
+                        <div class="event-type-badge"><i class="fa-solid fa-people-group"></i> পারিবারিক</div>
+                        <div class="event-type-badge"><i class="fa-solid fa-mosque"></i> মিলাদ/দোয়া</div>
+                    </div>
+                </div>
+                <div class="col-lg-6 reveal reveal-delay-2">
+                    <div class="events-cta-card">
+                        <div class="events-cta-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                        <h4 style="font-weight:700; margin-bottom:10px; position:relative; z-index:2;">আপনার অনুষ্ঠানের বুকিং দিন</h4>
+                        <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:28px; position:relative; z-index:2;">
+                            যেকোনো বড় অর্ডারের জন্য আগে থেকে বুকিং করুন — আমরা আপনার পছন্দমতো মেনু তৈরি করে দেবো।
+                        </p>
+                        <a href="https://wa.me/8801631246556" class="btn-events-cta">
+                            <i class="fa-brands fa-whatsapp"></i> ইনকোয়ারি পাঠান
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="reviews" class="testimonials-section section-padding">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-label">গ্রাহকদের মতামত</div>
+                <h2 class="section-title">তারা কি বলেন?</h2>
+                <p class="section-desc">আমাদের নিয়মিত গ্রাহকদের অভিজ্ঞতা জানুন।</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="testimonial-card">
+                        <i class="fa-solid fa-quote-right quote-icon"></i>
+                        <div class="testimonial-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"খাবারের স্বাদ ঠিক মায়ের হাতের মতো। প্রতিদিন সময়মতো ডেলিভারি পাই — অফিসের কাজের চাপে রান্নার টেনশন একদম নেই!"</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">রা</div>
+                            <div>
+                                <div class="testimonial-name">রাহেলা আক্তার</div>
+                                <div class="testimonial-role">উত্তরা সেক্টর ৭</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal reveal-delay-1">
+                    <div class="testimonial-card">
+                        <i class="fa-solid fa-quote-right quote-icon"></i>
+                        <div class="testimonial-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"বিরিয়ানি আর তেহারি অসাধারণ! অফিসের পার্টিতে ৫০ জনের খাবার অর্ডার করেছিলাম — সবাই খুব পছন্দ করেছে।"</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">তা</div>
+                            <div>
+                                <div class="testimonial-name">তানভীর হাসান</div>
+                                <div class="testimonial-role">উত্তরা সেক্টর ৪</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal reveal-delay-2">
+                    <div class="testimonial-card">
+                        <i class="fa-solid fa-quote-right quote-icon"></i>
+                        <div class="testimonial-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                        </div>
+                        <p class="testimonial-text">"৩ মাস ধরে নিয়মিত অর্ডার করছি। মাছের ঝোল আর ভুনা খিচুড়ি একদম ঘরোয়া স্বাদের। দামও অনেক সাশ্রয়ী।"</p>
+                        <div class="testimonial-author">
+                            <div class="testimonial-avatar">ফা</div>
+                            <div>
+                                <div class="testimonial-name">ফারহানা ইসলাম</div>
+                                <div class="testimonial-role">উত্তরা সেক্টর ১২</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="container">
+            <div class="row g-4 g-lg-5">
+                <div class="col-lg-4">
+                    <div class="footer-brand">CATERING <span>UTTARA</span></div>
+                    <p class="footer-desc">
+                        উত্তরার মধ্যে সেরা ঘরোয়া স্বাদের ক্যাটারিং সার্ভিস। প্রতিদিন ফ্রি হোম ডেলিভারি!
+                    </p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://wa.me/8801631246556"><i class="fa-brands fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="footer-title">যোগাযোগ</div>
+                    <a href="tel:01631246556" class="footer-link"><i class="fa-solid fa-phone"></i> ০১৬৩১২৪৬৫৫৬</a>
+                    <a href="https://wa.me/8801631246556" class="footer-link"><i class="fa-brands fa-whatsapp"></i> WhatsApp মেসেজ</a>
+                    <a href="#" class="footer-link"><i class="fa-solid fa-location-dot"></i> উত্তরা, ঢাকা</a>
+                    <a href="#" class="footer-link"><i class="fa-solid fa-envelope"></i> support@cateringuttara.com</a>
+                </div>
+                <div class="col-lg-4">
+                    <div class="footer-title">দ্রুত অর্ডার</div>
+                    <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:20px;">
+                        এখনই কল করে আজকের খাবার অর্ডার করুন অথবা WhatsApp এ মেসেজ পাঠান।
+                    </p>
+                    <a href="tel:01631246556" class="btn-footer-cta">
+                        <i class="fa-solid fa-phone"></i> এখনই কল দিন
+                    </a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Catering Service Uttara. All Rights Reserved. Made by <a href="#" style="color: var(--accent); text-decoration: none; font-weight: 600;" target="_blank" rel="noopener">PageToStore</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp -->
+    <a href="https://wa.me/8801631246556" class="whatsapp-float" target="_blank" rel="noopener">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- Mobile Sticky CTA -->
+    <div class="mobile-sticky-cta">
+        <a href="tel:01631246556" class="btn-footer-cta">
+            <i class="fa-solid fa-phone"></i> এখনই অর্ডার করুন — ০১৬৩১২৪৬৫৫৬
+        </a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // ===== PRELOADER =====
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('preloader').classList.add('hidden');
+            }, 600);
+        });
+
+        // ===== SCROLL PROGRESS BAR =====
+        window.addEventListener('scroll', () => {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const progress = (scrollTop / scrollHeight) * 100;
+            document.getElementById('scroll-progress').style.width = progress + '%';
+        });
+
+        // ===== NAVBAR SCROLL EFFECT =====
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar-custom');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // ===== REVEAL ON SCROLL =====
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ===== COUNTER ANIMATION =====
+        const counterElements = document.querySelectorAll('.stat-number[data-count]');
+        let counterStarted = false;
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !counterStarted) {
+                    counterStarted = true;
+                    counterElements.forEach(el => {
+                        const target = parseInt(el.getAttribute('data-count'));
+                        const duration = 1500;
+                        const step = target / (duration / 16);
+                        let current = 0;
+                        const timer = setInterval(() => {
+                            current += step;
+                            if (current >= target) {
+                                current = target;
+                                clearInterval(timer);
+                            }
+                            el.textContent = Math.floor(current) + '+';
+                        }, 16);
+                    });
+                }
+            });
+        }, { threshold: 0.5 });
+        counterElements.forEach(el => counterObserver.observe(el));
+
+        // ===== PACKAGE SWITCHER SLIDER =====
+        function updateSlider(btn) {
+            const slider = document.getElementById('switchSlider');
+            const switcher = document.getElementById('packageSwitcher');
+            slider.style.width = btn.offsetWidth + 'px';
+            slider.style.left = btn.offsetLeft + 'px';
+        }
+
+        // ===== MENU DATA =====
+        const standardMenuData = [
+            { day: "শনিবার", items: ["ভাত", "মাছ ঝোল/ভুনা", "সবজি/ভাজি", "ডাল"], price: "৳১২০", img: "https://i.ibb.co.com/sJ542Y5X/soni.png" },
+            { day: "রবিবার", items: ["ভাত", "মুরগী", "সবজি/ভর্তা", "ডাল"], price: "৳১৩০", img: "https://i.ibb.co.com/ZzXG1PYW/robi.png" },
+            { day: "সোমবার", items: ["ভাত", "ডিম ঝোল/ভুনা", "ভাজি/ভর্তা", "ডাল"], price: "৳১১০", img: "https://i.ibb.co.com/HfX1tWc1/som.png" },
+            { day: "মঙ্গলবার", items: ["ভাত", "মুরগী/মাছ", "ভর্তা", "ডাল"], price: "৳১২০", img: "https://i.ibb.co.com/4wH3844Q/mon.png" },
+            { day: "বুধবার", items: ["ভাত", "মাছের ঝোল/মুড়িঘন্ট", "সবজি", "ডাল"], price: "৳১২০", img: "https://i.ibb.co.com/ym3J2Hxq/bud.png" },
+            { day: "বৃহস্পতিবার", items: ["মুরগ পোলাও", "তেহারী", "ভুনা খিচুড়ি"], price: "৳১৫০", img: "https://i.ibb.co.com/S7X6ZKhN/bre.png" }
+        ];
+
+        const premiumMenuData = [
+            { day: "শনিবার", items: ["ভাত", "মাছ ঝোল/ভুনা", "সবজি/ভাজি", "ডাল"], price: "৳১২০", img: "https://i.ibb.co.com/sJ542Y5X/soni.png" },
+            { day: "রবিবার", items: ["চিকেন বিরিয়ানি", "ভুনা খিচুড়ি", "মুরগ পোলাও"], price: "৳১৮০", img: "https://i.ibb.co.com/ZzXG1PYW/robi.png" },
+            { day: "সোমবার", items: ["ভাত", "ডিম ঝোল/ভুনা", "ভাজি/ভর্তা", "ডাল"], price: "৳১১০", img: "https://i.ibb.co.com/HfX1tWc1/som.png" },
+            { day: "মঙ্গলবার", items: ["ভাত", "তেহারী", "ভুনা খিচুড়ি", "বিরিয়ানি"], price: "৳১৮০", img: "https://i.ibb.co.com/4wH3844Q/mon.png" },
+            { day: "বুধবার", items: ["ভাত", "মাছের ঝোল/মুড়িঘন্ট", "সবজি", "ডাল"], price: "৳১২০", img: "https://i.ibb.co.com/ym3J2Hxq/bud.png" },
+            { day: "বৃহস্পতিবার", items: ["ভাত", "গরু মাংস", "ভাজি/ভর্তা"], price: "৳২০০", img: "https://i.ibb.co.com/S7X6ZKhN/bre.png" }
+        ];
+
+        // ===== RENDER MENU CARDS =====
+        const menuGrid = document.getElementById('menu-grid');
+
+        function generateCard(data, index) {
+            const itemsHTML = data.items.map(item => `<span>${item}</span>`).join('');
+            return `
+                <div class="col-lg-4 col-md-6 menu-card-enter" style="animation-delay: ${index * 0.08}s">
+                    <div class="menu-card">
+                        <div class="card-img-wrap">
+                            <img src="${data.img}" alt="${data.day} খাবার" loading="lazy">
+                        </div>
+                        <div class="card-body-custom">
+                            <div class="day-badge"><i class="fa-regular fa-calendar"></i> ${data.day}</div>
+                            <div class="food-items-list">${itemsHTML}</div>
+                            <div class="card-footer-custom">
+                                <span class="price-tag">${data.price}</span>
+                                <a href="tel:01631246556" class="btn-order-sm">
+                                    অর্ডার <i class="fa-solid fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function showMenu(packageType, btn) {
+            document.querySelectorAll('.switch-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            updateSlider(btn);
+
+            const currentData = packageType === 'premium' ? premiumMenuData : standardMenuData;
+            menuGrid.innerHTML = '';
+            currentData.forEach((item, i) => {
+                menuGrid.innerHTML += generateCard(item, i);
+            });
+        }
+
+        // ===== INIT =====
+        window.addEventListener('load', () => {
+            const stdBtn = document.getElementById('stdBtn');
+            showMenu('standard', stdBtn);
+            updateSlider(stdBtn);
+        });
+
+        // Recalculate slider on resize
+        window.addEventListener('resize', () => {
+            const activeBtn = document.querySelector('.switch-btn.active');
+            if (activeBtn) updateSlider(activeBtn);
+        });
+
+        // ===== SMOOTH SCROLL FOR NAV LINKS =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    const offset = 80;
+                    const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top, behavior: 'smooth' });
+
+                    // Close mobile nav
+                    const navCollapse = document.getElementById('navbarNav');
+                    const bsCollapse = bootstrap.Collapse.getInstance(navCollapse);
+                    if (bsCollapse) bsCollapse.hide();
+                }
+            });
+        });
+
+        // ===== ACTIVE NAV LINK ON SCROLL =====
+        const sections = document.querySelectorAll('section[id]');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 120;
+                if (window.scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+            document.querySelectorAll('.nav-link-custom').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
